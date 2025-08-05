@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ca.ucalgary.cpsc329passwordmanager.controllers.DashboardController">
+
+    <!-- Centered container -->
+    <VBox maxWidth="1000" spacing="15" alignment="TOP_CENTER">
+        <padding>
+            <Insets bottom="20" left="20" right="20" top="20" />
+        </padding>
+
+        <!-- Title -->
+        <Label text="Saved Services" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+
+        <!-- Add Service Row -->
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label style="-fx-font-size: 14; -fx-font-weight: bold;" text="Add New Service" />
+            <Button fx:id="addServiceBtn" onAction="#onAddClick" prefHeight="35" prefWidth="35"
+                    style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16; -fx-padding: 0;"
+                    text="+" />
+        </HBox>
+
+        <!-- Table View inside a ScrollPane -->
+        <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color: transparent;" maxWidth="1000" maxHeight="500">
+            <TableView fx:id="passwordTable" prefHeight="400"
+                       style="-fx-border-color: #ccc; -fx-border-radius: 8; -fx-background-radius: 8;">
+                <columns>
+                    <TableColumn fx:id="serviceCol" prefWidth="150" text="Service" />
+                    <TableColumn fx:id="usernameCol" prefWidth="150" text="Username" />
+                    <TableColumn fx:id="passwordCol" prefWidth="200" text="Password" />
+                    <TableColumn fx:id="editCol" prefWidth="75" text="Edit" />
+                    <TableColumn fx:id="deleteCol" prefWidth="75" text="Delete" />
+                </columns>
+            </TableView>
+        </ScrollPane>
+
+        <!-- Bottom Bar -->
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Button fx:id="logoutButton" onAction="#onLogoutClick"
+                    style="-fx-background-color: #e53935; -fx-text-fill: white; -fx-background-radius: 5;"
+                    text="Logout" prefWidth="100" prefHeight="35" />
+        </HBox>
+    </VBox>
+</StackPane>

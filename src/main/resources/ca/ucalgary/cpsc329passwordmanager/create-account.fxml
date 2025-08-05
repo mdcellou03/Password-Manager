@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" spacing="18" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.cpsc329passwordmanager.controllers.CreateAccountController">
+
+    <padding>
+        <Insets bottom="30" left="30" right="30" top="30" />
+    </padding>
+
+    <!-- Title -->
+    <Label alignment="CENTER" text="Create Account" styleClass="login-title">
+    </Label>
+
+    <!-- Form -->
+    <VBox alignment="CENTER" maxWidth="400" spacing="12">
+
+        <!-- Username -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label prefWidth="90" text="Username:" />
+            <TextField fx:id="usernameField" prefWidth="250" prefHeight="35"
+                       promptText="Username"
+                       style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ccc;" />
+        </HBox>
+
+        <!-- Email -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label prefWidth="90" text="Email:" />
+            <TextField fx:id="emailField" prefWidth="250" prefHeight="35"
+                       promptText="Email"
+                       style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ccc;" />
+        </HBox>
+
+        <!-- Password -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label prefWidth="90" text="Password:" />
+            <PasswordField fx:id="passwordField" prefWidth="250" prefHeight="35"
+                           promptText="Password"
+                           style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ccc;" />
+        </HBox>
+
+        <!-- Confirm Password -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label prefWidth="90" text="Confirm:" />
+            <PasswordField fx:id="confirmPasswordField" prefWidth="250" prefHeight="35"
+                           promptText="Confirm Password"
+                           style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ccc;" />
+        </HBox>
+
+        <!-- Strength/Error -->
+        <Label fx:id="strengthLabel" text="" />
+        <Label fx:id="errorLabel" text="" textFill="#FBE4D6" />
+
+        <!-- Button -->
+        <Button onAction="#onCreateAccountClick" prefHeight="40" prefWidth="140"
+                style="-fx-background-color:#0C0950; -fx-text-fill: white; -fx-background-radius: 5;"
+                text="Create Account" />
+
+        <!-- Link -->
+        <Hyperlink alignment="CENTER" onAction="#onBackClick"
+                   style="-fx-text-fill:#FBE4D6;" text="Back to Login" />
+
+    </VBox>
+
+</VBox>

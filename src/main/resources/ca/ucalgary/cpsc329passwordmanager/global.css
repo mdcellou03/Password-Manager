@@ -1,0 +1,35 @@
+
+
+.root{
+    -fx-base: #ffffff;
+    -fx-background-color: linear-gradient(to bottom,#FBE4D6,#0C0950);
+    -fx-text-fill: #000000;
+    -fx-font-family:'Winky Sans';
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+
+}
+
+.login-title{
+    -fx-font-size: 80px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 25 0;
+    -fx-text-fill: #0C0950;
+}
+#errorLabel{
+    -fx-font-size: 10px;
+    -fx-padding: 0 0 0 25;
+    -fx-font-weight: 400;
+    -fx-text-fill: #FBE4D6;
+}
+Hyperlink{
+    -fx-font-weight: 400;
+}
+TextField :focused {
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(one-pass-box,blue, 4, 0.0, 0, 0);
+}
+#addServiceBtn{
+    -fx-border-width:50;
+}

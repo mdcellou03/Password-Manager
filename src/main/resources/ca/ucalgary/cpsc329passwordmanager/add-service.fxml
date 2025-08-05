@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/8.0.171"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ca.ucalgary.cpsc329passwordmanager.controllers.AddServiceController"
+      spacing="10" alignment="CENTER">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Add New Service" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+
+    <TextField fx:id="serviceField" promptText="Service Name" />
+    <TextField fx:id="usernameField" promptText="Username" />
+    <HBox spacing="5">
+        <PasswordField fx:id="passwordField" promptText="Password" />
+        <TextField fx:id="passwordVisibleField" promptText="Password" visible="false" managed="false" />
+        <Button text="👁" onAction="#togglePasswordVisibility" />
+    </HBox>
+    <HBox spacing="5">
+        <PasswordField fx:id="confirmPasswordField" promptText="Confirm Password" />
+        <TextField fx:id="confirmPasswordVisibleField" promptText="Confirm Password" visible="false" managed="false" />
+        <Button text="👁" onAction="#toggleConfirmPasswordVisibility" />
+    </HBox>
+
+
+    <Label fx:id="errorLabel" text="" textFill="red" />
+
+    <HBox spacing="10">
+        <Button text="Save" onAction="#onSaveClick" />
+        <Button text="Cancel" onAction="#onCancelClick" />
+    </HBox>
+</VBox>

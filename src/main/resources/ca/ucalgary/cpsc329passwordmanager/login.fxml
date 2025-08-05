@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="15.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.cpsc329passwordmanager.controllers.LoginController">
+    <padding>
+        <Insets bottom="30" left="30" right="30" top="30" />
+    </padding>
+
+    <Label styleClass="login-title" text="LOGIN">
+    </Label>
+
+    <!--username field-->
+
+    <StackPane alignment="CENTER">
+        <HBox alignment="CENTER_LEFT" spacing="10" maxWidth="350">
+            <Label prefWidth="80" text="Username:" />
+            <TextField fx:id="usernameField"
+                       prefHeight="35"
+                       prefWidth="250"
+                       promptText="Username"
+                       style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ccc;" />
+        </HBox>
+    </StackPane>
+
+    <StackPane alignment="CENTER">
+        <HBox alignment="CENTER_LEFT" spacing="10" maxWidth="350">
+            <Label prefWidth="80" text="Password:" />
+
+            <!-- StackPane for overlaying eye button inside the field -->
+            <StackPane alignment="CENTER_RIGHT" maxWidth="250">
+                <!-- Hidden Password Field -->
+                <PasswordField fx:id="passwordField"
+                               prefHeight="35"
+                               prefWidth="250"
+                               promptText="Password"
+                               style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ccc; -fx-padding: 0 30 0 10;" />
+
+                <!-- Visible Password Field -->
+                <TextField fx:id="passwordVisibleField"
+                           visible="false"
+                           managed="false"
+                           prefHeight="35"
+                           prefWidth="250"
+                           promptText="Password"
+                           style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ccc; -fx-padding: 0 30 0 10;" />
+
+                <!-- 👁 Toggle Button -->
+                <Button fx:id="toggleButton"
+                        onAction="#togglePasswordVisibility"
+                        text="👁"
+                        prefWidth="25"
+                        prefHeight="25"
+                        style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 0;"
+                        StackPane.alignment="CENTER_RIGHT" />
+            </StackPane>
+        </HBox>
+    </StackPane>
+
+    <Label fx:id="errorLabel" text=""  />
+
+    <Button defaultButton="true" onAction="#onLoginClick" prefHeight="40" prefWidth="96.0" style="-fx-background-color: #0C0950; -fx-text-fill: white; -fx-background-radius: 5;" text="Login" />
+
+    <Hyperlink onAction="#onCreateAccountClick" style="-fx-text-fill:#FBE4D6;" text="Create Account" />
+</VBox>
